@@ -1,5 +1,11 @@
 # Changelog
 
+## v10.2.1 — PDF keeps your spacing
+
+- **Fix:** with Row gap or Section gap below 100%, the PDF redrew each page
+  at normal spacing. Page 1 came out taller than A4 and was shrunk, leaving
+  wide white margins. The PDF now uses the same spacing as the preview.
+
 ## v10.2.0 — full-page PDF
 
 - **Fix:** exported PDFs had an extra white border: a 10 mm paper margin
