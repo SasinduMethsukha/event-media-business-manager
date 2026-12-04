@@ -1733,6 +1733,17 @@ function captureInvoiceCanvas(el, zoomFactor, lockWidth, ancestorClassName) {
     // same class reapplied here or it silently falls back to the default
     // template - which is what was happening.
     if (ancestorClassName) wrapper.className = ancestorClassName;
+    // The Row gap / Section gap settings are CSS variables on #invoiceDoc.
+    // A page captured on its own loses them and is redrawn at 100% spacing,
+    // so a page that fitted A4 in the preview came out too tall and was
+    // shrunk in the PDF. Carry them over to the capture.
+    var liveDoc = document.getElementById('invoiceDoc');
+    if (liveDoc && liveDoc !== el) {
+      ['--rg', '--sg'].forEach(function(v) {
+        var val = liveDoc.style.getPropertyValue(v);
+        if (val) wrapper.style.setProperty(v, val);
+      });
+    }
     wrapper.appendChild(clone);
     document.body.appendChild(wrapper);
 
